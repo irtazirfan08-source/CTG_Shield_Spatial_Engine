@@ -1,4 +1,4 @@
-"""
+﻿"""
 CTG Shield - FastAPI Gateway with PostGIS Spatial Engine, Heatmap & Proximity SOS
 """
 import sys
@@ -170,15 +170,15 @@ app.add_middleware(
 # --- Schemas ---
 
 class UserRegisterRequest(BaseModel):
-    full_name: str = Field(..., description="Full Name of user", example="Irtaz Irfan")
-    phone_number: str = Field(..., description="Unique mobile number", example="+8801700000000")
-    emergency_contact: str = Field(..., description="Primary emergency guardian number", example="+8801800000000")
-    password: str = Field(..., min_length=6, description="Password (at least 6 characters)", example="secret123")
+    full_name: str = Field(..., description="Full Name of user", json_schema_extra={"example": "Irtaz Irfan"})
+    phone_number: str = Field(..., description="Unique mobile number", json_schema_extra={"example": "+8801700000000"})
+    emergency_contact: str = Field(..., description="Primary emergency guardian number", json_schema_extra={"example": "+8801800000000"})
+    password: str = Field(..., min_length=6, description="Password (at least 6 characters)", json_schema_extra={"example": "secret123"})
 
 
 class UserLoginRequest(BaseModel):
-    phone_number: str = Field(..., description="Registered mobile number", example="+8801700000000")
-    password: str = Field(..., description="Password", example="secret123")
+    phone_number: str = Field(..., description="Registered mobile number", json_schema_extra={"example": "+8801700000000"})
+    password: str = Field(..., description="Password", json_schema_extra={"example": "secret123"})
 
 
 class IncidentReportRequest(BaseModel):
