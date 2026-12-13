@@ -1,4 +1,5 @@
-﻿from datetime import datetime, timedelta, timezone
+﻿import os
+from datetime import datetime, timedelta, timezone
 import bcrypt
 from jose import JWTError, jwt
 from fastapi import Depends, HTTPException, status
@@ -6,9 +7,12 @@ from fastapi.security import OAuth2PasswordBearer
 import psycopg2
 from psycopg2.extras import RealDictCursor
 
-DATABASE_URL = "postgresql://ctg_user:nY7PGhRreB0e8WiYkWbrMdrGaLevCDOF@dpg-da0k1ss9v7es739i6690-a.singapore-postgres.render.com/ctg_shield"
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgresql://ctg_user:nY7PGhRreB0e8WiYkWbrMdrGaLevCDOF@dpg-da0k1ss9v7es739i6690-a.singapore-postgres.render.com/ctg_shield",
+)
 
-SECRET_KEY = "ctg_shield_super_secure_secret_key_change_in_production"
+SECRET_KEY = os.getenv("SECRET_KEY", "ctg_shield_super_secure_secret_key_change_in_production")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_DAYS = 30
 

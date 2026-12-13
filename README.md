@@ -1,8 +1,8 @@
-# 🛡️ CTG Shield — Spatial Backend Engine
+﻿# ðŸ›¡ï¸ CTG Shield â€” Spatial Backend Engine
 
 [![CTG Shield Backend CI](https://github.com/irtazirfan08-source/CTG_Shield_Spatial_Engine/actions/workflows/test.yml/badge.svg)](https://github.com/irtazirfan08-source/CTG_Shield_Spatial_Engine/actions/workflows/test.yml)
 ![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)
-![PyTest](https://img.shields.io/badge/tests-20%20passed-brightgreen)
+![PyTest](https://img.shields.io/badge/tests-27%20passed-brightgreen)
 ![PostGIS](https://img.shields.io/badge/PostGIS-Spatial%204326-336791)
 
 High-performance FastAPI, PostgreSQL, and PostGIS backend engine providing real-time spatial analysis, citizen authentication, and WebSocket emergency broadcasting for the Chittagong metropolitan area.
@@ -12,7 +12,7 @@ High-performance FastAPI, PostgreSQL, and PostGIS backend engine providing real-
 
 ---
 
-## 📱 Mobile Client (Android)
+## ðŸ“± Mobile Client (Android)
 
 Download the verified production APK featuring citizen authentication, live safety radar, and emergency SOS dispatch:
 
@@ -22,7 +22,7 @@ Download the verified production APK featuring citizen authentication, live safe
 
 ---
 
-## 🏛️ System Architecture
+## ðŸ›ï¸ System Architecture
 
 ```mermaid
 flowchart TD
@@ -51,27 +51,27 @@ flowchart TD
 
 ---
 
-## 🚀 Endpoints & Interfaces
+## ðŸš€ Endpoints & Interfaces
 
 ### Authentication & Database
-- `POST /api/v1/auth/register` — Citizen registration with encrypted password storage.
-- `POST /api/v1/auth/login` — JWT authentication and session token issuance.
-- `POST /api/v1/auth/token` — OAuth2 form-compatible token route for Swagger UI authorization.
-- `GET /api/v1/auth/me` — Validates Bearer JWT token and returns the authenticated citizen profile.
-- `GET /init-db` — PostgreSQL database schema and table initialization.
+- `POST /api/v1/auth/register` â€” Citizen registration with encrypted password storage.
+- `POST /api/v1/auth/login` â€” JWT authentication and session token issuance.
+- `POST /api/v1/auth/token` â€” OAuth2 form-compatible token route for Swagger UI authorization.
+- `GET /api/v1/auth/me` â€” Validates Bearer JWT token and returns the authenticated citizen profile.
+- `GET /init-db` â€” PostgreSQL database schema and table initialization.
 
 ### Spatial Radar & Dispatch
-- `GET /map` — Interactive Chittagong high-alert polygon heatmap and incident pinboard.
-- `GET /simulator` — Multi-client WebSocket proximity SOS alarm simulator.
-- `GET /api/v1/safety/evaluate-location` — Evaluates real-time danger scores based on GPS coordinates and time.
-- `POST /api/v1/incidents/report` — Submits crowdsourced incidents tagged with PostGIS Point geometry.
-- `GET /api/v1/incidents/recent` — Retrieves recent incidents with extracted latitude/longitude coordinates.
-- `POST /api/v1/sos/trigger` — Broadcasts panic alerts to active responders within radius.
-- `WS /ws/safety-stream/{user_id}` — Streams live GPS coordinates and receives proximity SOS siren payloads.
+- `GET /map` â€” Interactive Chittagong high-alert polygon heatmap and incident pinboard.
+- `GET /simulator` â€” Multi-client WebSocket proximity SOS alarm simulator.
+- `GET /api/v1/safety/evaluate-location` â€” Evaluates real-time danger scores based on GPS coordinates and time.
+- `POST /api/v1/incidents/report` â€” Submits crowdsourced incidents tagged with PostGIS Point geometry.
+- `GET /api/v1/incidents/recent` â€” Retrieves recent incidents with extracted latitude/longitude coordinates.
+- `POST /api/v1/sos/trigger` â€” Broadcasts panic alerts to active responders within radius.
+- `WS /ws/safety-stream/{user_id}` â€” Streams live GPS coordinates and receives proximity SOS siren payloads.
 
 ---
 
-## 🛠️ Local Setup & Testing
+## ðŸ› ï¸ Local Setup & Testing
 
 ```bash
 git clone [https://github.com/irtazirfan08-source/CTG_Shield_Spatial_Engine.git](https://github.com/irtazirfan08-source/CTG_Shield_Spatial_Engine.git)

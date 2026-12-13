@@ -322,6 +322,18 @@ def root():
     }
 
 
+@app.get("/health")
+def health_check():
+    """Service readiness and real-time dispatcher telemetry endpoint."""
+    return {
+        "status": "healthy",
+        "service": "CTG Shield Spatial Engine",
+        "database_pool_ready": global_pool is not None,
+        "active_ws_connections": len(sos_dispatcher.active_connections),
+        "tracked_user_locations": len(sos_dispatcher.user_locations),
+    }
+
+
 @app.get("/init-db")
 async def initialize_database():
     await run_db_migrations()
@@ -473,3 +485,4 @@ def get_safety_map():
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+
