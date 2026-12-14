@@ -2,7 +2,7 @@
 
 [![CTG Shield Backend CI](https://github.com/irtazirfan08-source/CTG_Shield_Spatial_Engine/actions/workflows/test.yml/badge.svg)](https://github.com/irtazirfan08-source/CTG_Shield_Spatial_Engine/actions/workflows/test.yml)
 ![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)
-![PyTest](https://img.shields.io/badge/tests-27%20passed-brightgreen)
+![PyTest](https://img.shields.io/badge/tests-30%20passed-brightgreen)
 ![PostGIS](https://img.shields.io/badge/PostGIS-Spatial%204326-336791)
 
 High-performance FastAPI, PostgreSQL, and PostGIS backend engine providing real-time spatial analysis, citizen authentication, and WebSocket emergency broadcasting for the Chittagong metropolitan area.
@@ -79,4 +79,16 @@ cd CTG_Shield_Spatial_Engine
 pip install -r requirements.txt
 pytest tests/ -v
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+
+---
+
+## 🐳 Docker Compose Stack (PostGIS + Redis)
+
+Spin up the FastAPI gateway alongside PostgreSQL 16 + PostGIS and Redis locally in one command:
+
+```bash
+docker compose up --build -d
+curl http://localhost:8000/health
 ```

@@ -1,0 +1,56 @@
+﻿services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: ctg_shield_postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ctg_user
+      POSTGRES_PASSWORD: ctg_local_pass_2026
+      POSTGRES_DB: ctg_shield
+    ports:
+      - "5432:5432"
+    volumes:
+      - ctg_postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ctg_user -d ctg_shield"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: ctg_shield_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ctg_shield_api
+    restart: unless-stopped
+    depends_on:
+      postgis:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DB_USER: ctg_user
+      DB_PASS: ctg_local_pass_2026
+      DB_NAME: ctg_shield
+      DB_HOST: postgis
+      DB_PORT: "5432"
+      DATABASE_URL: postgresql://ctg_user:ctg_local_pass_2026@postgis:5432/ctg_shield
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: ctg_shield_local_dev_secret_key
+    ports:
+      - "8000:8000"
+
+volumes:
+  ctg_postgis_data:
