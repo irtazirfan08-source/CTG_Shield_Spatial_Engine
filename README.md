@@ -1,8 +1,8 @@
-﻿# ðŸ›¡ï¸ CTG Shield â€” Spatial Backend Engine
+# ðŸ›¡ï¸ CTG Shield â€” Spatial Backend Engine
 
 [![CTG Shield Backend CI](https://github.com/irtazirfan08-source/CTG_Shield_Spatial_Engine/actions/workflows/test.yml/badge.svg)](https://github.com/irtazirfan08-source/CTG_Shield_Spatial_Engine/actions/workflows/test.yml)
 ![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)
-![PyTest](https://img.shields.io/badge/tests-30%20passed-brightgreen)
+![PyTest](https://img.shields.io/badge/tests-34%20passed-brightgreen)
 ![PostGIS](https://img.shields.io/badge/PostGIS-Spatial%204326-336791)
 
 High-performance FastAPI, PostgreSQL, and PostGIS backend engine providing real-time spatial analysis, citizen authentication, and WebSocket emergency broadcasting for the Chittagong metropolitan area.
@@ -91,4 +91,10 @@ Spin up the FastAPI gateway alongside PostgreSQL 16 + PostGIS and Redis locally 
 ```bash
 docker compose up --build -d
 curl http://localhost:8000/health
+```
+
+### CLI Proximity SOS Load Simulator
+
+```bash
+python simulate_sos_broadcast.py --api-url http://127.0.0.1:8000 --responders 5 --radius 2500
 ```
