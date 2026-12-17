@@ -1,4 +1,4 @@
-﻿"""
+"""
 CTG Shield - FastAPI Gateway with PostGIS Spatial Engine, Heatmap & Proximity SOS
 """
 import sys
@@ -481,6 +481,34 @@ def get_sos_simulator():
 def get_safety_map():
     with open("map.html", "r", encoding="utf-8") as f:
         return f.read()
+
+
+# --- Structured Request Timing & Correlation Middleware ---
+import logging as _logging
+import time as _time
+import uuid as _uuid
+from fastapi import Request as _Request
+
+_req_logger = _logging.getLogger("ctg_shield.http")
+
+
+@app.middleware("http")
+async def request_timing_middleware(request: _Request, call_next):
+    request_id = request.headers.get("X-Request-ID") or _uuid.uuid4().hex[:12]
+    start = _time.perf_counter()
+    response = await call_next(request)
+    elapsed_ms = (_time.perf_counter() - start) * 1000.0
+    response.headers["X-Process-Time"] = f"{elapsed_ms:.2f}ms"
+    response.headers["X-Request-ID"] = request_id
+    _req_logger.info(
+        "%s %s -> %s (%.2fms) [req=%s]",
+        request.method,
+        request.url.path,
+        response.status_code,
+        elapsed_ms,
+        request_id,
+    )
+    return response
 
 
 if __name__ == "__main__":
