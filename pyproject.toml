@@ -5,3 +5,12 @@ extend-exclude = [".git", ".pytest_cache", "__pycache__", ".venv", "venv"]
 
 [tool.ruff.lint]
 select = ["E9", "F63", "F7", "F82"]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "init_db.py", "*/__pycache__/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+fail_under = 50
