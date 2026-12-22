@@ -2,7 +2,7 @@
 
 [![CTG Shield Backend CI](https://github.com/irtazirfan08-source/CTG_Shield_Spatial_Engine/actions/workflows/test.yml/badge.svg)](https://github.com/irtazirfan08-source/CTG_Shield_Spatial_Engine/actions/workflows/test.yml)
 ![Python Version](https://img.shields.io/badge/python-3.11%2B-blue)
-![PyTest](https://img.shields.io/badge/tests-50%20passed-brightgreen)
+![PyTest](https://img.shields.io/badge/tests-54%20passed-brightgreen)
 ![PostGIS](https://img.shields.io/badge/PostGIS-Spatial%204326-336791)
 
 High-performance FastAPI, PostgreSQL, and PostGIS backend engine providing real-time spatial analysis, citizen authentication, and WebSocket emergency broadcasting for the Chittagong metropolitan area.
