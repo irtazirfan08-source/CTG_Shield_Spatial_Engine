@@ -13,4 +13,4 @@ omit = ["tests/*", "init_db.py", "*/__pycache__/*"]
 [tool.coverage.report]
 show_missing = true
 skip_empty = true
-fail_under = 50
+fail_under = 80
